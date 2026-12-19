@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= data.name %> – <%= data.title %>. Social media projects, creative content and brand strategy.">
+  <meta name="theme-color" content="#0A0B10">
+  <meta property="og:title" content="<%= data.name %> | <%= data.title %>">
+  <meta property="og:description" content="<%= data.bio %>">
+  <title><%= data.name %> | <%= data.title %></title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<%
+  const pad = n => String(n).padStart(2, '0');
+  const total = data.projects.length;
+  const heroThumbs = [
+    { src: data.projects[0].gallery[1], cap: data.projects[0].title, cls: 't1' },
+    { src: data.projects[2].gallery[1], cap: data.projects[2].title, cls: 't2' },
+    { src: data.projects[3].logo,       cap: 'City for Construction', cls: 't3' },
+    { src: data.projects[4].gallery[1], cap: data.projects[4].title, cls: 't4' },
+    { src: data.projects[1].logo,       cap: data.projects[1].title, cls: 't5' }
+  ];
+%>
+
+<a class="skip" href="#work">Skip to projects</a>
+
+<!-- NAVIGATION -->
+<header class="nav" id="nav">
+  <div class="nav-pill">
+    <a href="#home" class="nav-logo" aria-label="Home">RN<i>.</i></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#home" data-spy="home">Home</a>
+      <a href="#about" data-spy="about">About</a>
+      <a href="#work" data-spy="work">Work</a>
+      <a href="#services" data-spy="services">Services</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+    </nav>
+    <a href="#contact" class="pill pill-lime nav-cta" data-magnetic>Let's talk <span aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero dark" id="home" data-spy-section="home">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-thumbs">
+    <% heroThumbs.forEach((t, i) => { %>
+      <figure class="thumb <%= t.cls %>" data-depth="<%= [0.05,0.09,0.04,0.07,0.1][i] %>">
+        <div class="thumb-in"><img src="<%= t.src %>" alt="<%= t.cap %> campaign visual" <%- i === 0 ? '' : 'loading="lazy"' %>></div>
+        <figcaption class="micro"><%= t.cap %></figcaption>
+      </figure>
+    <% }); %>
+  </div>
+
+  <div class="wrap hero-copy">
+    <p class="micro reveal" style="--i:0"><span class="dot"></span> <%= data.title %> · <%= data.location %></p>
+    <h1 class="display">
+      <span class="line reveal" style="--i:1">Social media</span>
+      <span class="line reveal" style="--i:2"><em>in motion.</em></span>
+    </h1>
+    <p class="lede reveal" style="--i:3"><%= data.bio %></p>
+    <div class="hero-cta reveal" style="--i:4">
+      <a href="#work" class="pill pill-lime" data-magnetic>View the work <span aria-hidden="true">↓</span></a>
+      <a href="#contact" class="pill pill-ghost" data-magnetic>Let's work together</a>
+    </div>
+  </div>
+
+  <div class="hero-foot wrap micro">
+    <span>Scroll</span>
+    <span class="rule"></span>
+    <span><%= data.name %></span>
+  </div>
+</section>
+
+<!-- 01 ABOUT / PROFILE -->
+<section class="profile dark" id="about" data-spy-section="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">01 / About</span>
+      <span class="rule"></span>
+      <span class="micro"><%= data.title %></span>
+    </div>
+
+    <div class="profile-grid">
+      <div class="portrait reveal" style="--i:1">
+        <div class="portrait-panel"></div>
+        <div class="portrait-ring" aria-hidden="true"></div>
+        <img src="<%= data.portrait %>" alt="Portrait of <%= data.name %>" width="696" height="1746">
+        <span class="portrait-tag micro"><%= data.name %></span>
+      </div>
+
+      <div class="profile-info">
+        <p class="micro reveal" style="--i:1"><%= data.title %></p>
+        <h2 class="display name reveal" style="--i:2">
+          <%= data.name.split(' ')[0] %><br><em><%= data.name.split(' ').slice(1).join(' ') %></em>
+        </h2>
+        <p class="lede reveal" style="--i:3"><%= data.bio %></p>
+
+        <dl class="facts reveal" style="--i:4">
+          <div><dt class="micro">Location</dt><dd><%= data.location %></dd></div>
+          <div><dt class="micro">Role</dt><dd><%= data.title %></dd></div>
+          <div><dt class="micro">Training</dt><dd><%= data.diploma %></dd></div>
+          <div><dt class="micro">Workshop</dt><dd><%= data.diplomaDetails %></dd></div>
+        </dl>
+
+        <div class="reveal" style="--i:5">
+          <a href="#contact" class="pill pill-lime" data-magnetic>Let's work together <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BRANDS -->
+<section class="brands dark" aria-labelledby="brandsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">02 / Brands</span>
+      <span class="rule"></span>
+      <span class="micro">0<%= data.brandWall.length %> brands</span>
+    </div>
+    <h2 class="h2 reveal" id="brandsTitle" style="--i:1">Brands I've worked <em>with.</em></h2>
+  </div>
+
+  <div class="marquee" aria-label="Brand logos">
+    <div class="marquee-track">
+      <% for (let r = 0; r < 4; r++) { data.brandWall.forEach(b => { %>
+        <div class="logo-tile" <%- r > 0 ? 'aria-hidden="true"' : '' %>>
+          <img src="<%= b.logo %>" alt="<%= r > 0 ? '' : b.name %>" loading="lazy" width="160" height="160">
+          <span class="micro"><%= b.name %></span>
+        </div>
+      <% }); } %>
+    </div>
+  </div>
+</section>
+
+<!-- 03 WORK -->
+<section class="work light" id="work" data-spy-section="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">03 / Selected work</span>
+      <span class="rule"></span>
+      <span class="micro">0<%= total %> projects</span>
+    </div>
+    <div class="work-intro">
+      <h2 class="h1 reveal" style="--i:1">Projects &amp; <em>campaigns.</em></h2>
+      <p class="lede reveal" style="--i:2">A selection of social media projects and creative work across different industries.</p>
+    </div>
+  </div>
+
+  <% data.projects.forEach((p, idx) => {
+       const camps = p.gallery.slice(1);
+  %>
+  <article class="case case--<%= p.layout %>" id="project-<%= p.id %>">
+    <div class="wrap">
+      <header class="case-head reveal">
+        <span class="case-no"><%= pad(idx + 1) %><small>/<%= pad(total) %></small></span>
+        <span class="micro"><%= p.category %></span>
+      </header>
+
+      <% if (p.layout === 'banner') { %>
+        <div class="panel panel-blue">
+          <div class="case-visual hov">
+            <img src="<%= camps[0] %>" alt="<%= p.title %> campaign visual" loading="lazy">
+          </div>
+          <div class="case-title-row">
+            <h3 class="case-title"><%= p.title %></h3>
+            <img class="case-logo" src="<%= p.logo %>" alt="<%= p.title %> logo" loading="lazy">
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="case-desc"><%= p.description %></p>
+          <a class="visit" href="<%= p.socialLink %>" target="_blank" rel="noopener noreferrer">Visit social page <span aria-hidden="true">↗</span></a>
+        </div>
+
+      <% } else if (p.layout === 'violet') { %>
+        <div class="split">
+          <div class="panel panel-violet split-logo">
+            <img class="case-logo big hov" src="<%= p.logo %>" alt="<%= p.title %> logo" loading="lazy">
+            <span class="micro">Brand identity</span>
+          </div>
+          <div class="split-text">
+            <h3 class="case-title"><%= p.title %></h3>
+            <p class="case-desc"><%= p.description %></p>
+            <a class="visit" href="<%= p.socialLink %>" target="_blank" rel="noopener noreferrer">Visit social page <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-visual wide hov reveal">
+          <img src="<%= camps[0] %>" alt="<%= p.title %> campaign visual" loading="lazy">
+        </div>
+
+      <% } else if (p.layout === 'editorial') { %>
+        <div class="editorial">
+          <h3 class="case-title serif"><%= p.title %></h3>
+          <div class="editorial-row">
+            <div class="case-visual hov reveal">
+              <img src="<%= camps[0] %>" alt="<%= p.title %> campaign visual" loading="lazy">
+            </div>
+            <div class="editorial-side">
+              <img class="case-logo round hov" src="<%= p.logo %>" alt="<%= p.title %> logo" loading="lazy">
+              <p class="case-desc"><%= p.description %></p>
+              <a class="visit" href="<%= p.socialLink %>" target="_blank" rel="noopener noreferrer">Visit social page <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+      <% } else if (p.layout === 'stack') { %>
+        <div class="panel panel-ink stack">
+          <div class="stack-logo hov"><img src="<%= p.logo %>" alt="<%= p.title %> logo" loading="lazy"></div>
+          <div class="stack-text">
+            <h3 class="case-title"><%= p.title %></h3>
+            <p class="case-desc"><%= p.description %></p>
+            <a class="visit" href="<%= p.socialLink %>" target="_blank" rel="noopener noreferrer">Visit social page <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-visual wide hov reveal">
+          <img src="<%= camps[0] %>" alt="<%= p.title %> campaign visual" loading="lazy">
+        </div>
+
+      <% } else { %>
+        <div class="triptych-head">
+          <h3 class="case-title"><%= p.title %></h3>
+          <div class="triptych-meta">
+            <p class="case-desc"><%= p.description %></p>
+            <a class="visit" href="<%= p.socialLink %>" target="_blank" rel="noopener noreferrer">Visit social page <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="triptych">
+          <div class="panel panel-violet tri-logo hov"><img src="<%= p.logo %>" alt="<%= p.title %> logo" loading="lazy"></div>
+          <div class="tri-stack">
+            <% camps.forEach((c, k) => { %>
+              <div class="case-visual hov reveal" style="--i:<%= k %>"><img src="<%= c %>" alt="<%= p.title %> campaign visual <%= k + 1 %>" loading="lazy"></div>
+            <% }); %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </article>
+  <% }); %>
+</section>
+
+<!-- 04 SERVICES -->
+<section class="services dark" id="services" data-spy-section="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">04 / Expertise</span>
+      <span class="rule"></span>
+      <span class="micro">What I do</span>
+    </div>
+    <div class="services-head">
+      <h2 class="h1 reveal" style="--i:1">What <em>I do.</em></h2>
+      <p class="lede reveal" style="--i:2">Social media solutions designed to build a strong and consistent brand presence.</p>
+    </div>
+
+    <ol class="service-list">
+      <% data.services.forEach((s, i) => { %>
+        <li class="service reveal" style="--i:<%= i %>">
+          <span class="service-no"><%= pad(i + 1) %></span>
+          <h3><%= s.title %></h3>
+          <p><%= s.description %></p>
+          <span class="service-arrow" aria-hidden="true">→</span>
+        </li>
+      <% }); %>
+    </ol>
+  </div>
+</section>
+
+<!-- 05 RESULTS -->
+<section class="numbers light" id="results" aria-labelledby="numTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">05 / Results &amp; performance</span>
+      <span class="rule"></span>
+      <span class="micro">Meta Ads Manager</span>
+    </div>
+    <h2 class="h1 reveal" id="numTitle" style="--i:1">Results, <em>in numbers.</em></h2>
+
+    <ol class="result-list">
+      <% data.results.forEach((r, i) => { %>
+        <li class="result reveal" style="--i:<%= i %>">
+          <div class="result-name">
+            <span class="micro"><%= pad(i + 1) %> · <%= r.scope %></span>
+            <h3><%= r.project %></h3>
+            <span class="micro result-period"><%= r.period %></span>
+          </div>
+          <div class="result-main">
+            <strong class="big"><%= r.results %></strong>
+            <span class="micro">Results · <%= r.resultsLabel %></span>
+          </div>
+          <dl class="result-side">
+            <div><dt class="micro">Cost per result</dt><dd><small>EGP</small> <%= r.costPerResult %></dd></div>
+            <div><dt class="micro">Total spent</dt><dd><small>EGP</small> <%= r.spent %></dd></div>
+          </dl>
+        </li>
+      <% }); %>
+    </ol>
+    <p class="micro result-note reveal">Figures are the totals shown in each Meta Ads Manager screenshot (last 30 days). StrapLuxe and Kyphi Perfumes dashboards are shown in their case studies above.</p>
+
+    <div class="num-grid">
+      <% data.stats.forEach((st, i) => { %>
+        <div class="num reveal" style="--i:<%= i %>">
+          <strong class="<%= /^\d/.test(st.number) ? 'bigsm' : 'word' %>"><%= st.number %></strong>
+          <span class="micro"><%= st.label %></span>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SKILLS + EDUCATION -->
+<section class="skills dark" aria-labelledby="skillsTitle">
+  <div class="wrap skills-grid">
+    <div>
+      <div class="sec-head reveal">
+        <span class="micro">06 / Toolkit</span>
+        <span class="rule"></span>
+      </div>
+      <h2 class="h2 reveal" id="skillsTitle" style="--i:1">Social media <em>skillset.</em></h2>
+      <ul class="chips reveal" style="--i:2">
+        <% data.skills.forEach(s => { %><li><%= s %></li><% }); %>
+      </ul>
+    </div>
+    <aside class="edu reveal" style="--i:2">
+      <span class="micro">Education &amp; development</span>
+      <h3><%= data.diploma %></h3>
+      <p><%= data.diplomaDetails %></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 07 CONTACT -->
+<section class="contact dark" id="contact" data-spy-section="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="micro">07 / Contact</span>
+      <span class="rule"></span>
+      <span class="micro">Let's talk</span>
+    </div>
+    <h2 class="display contact-title reveal" style="--i:1">Have a brand<br><em>in mind?</em></h2>
+    <p class="lede reveal" style="--i:2">Have a project in mind? Let's discuss how we can build a stronger social media presence for your brand.</p>
+
+    <div class="contact-actions reveal" style="--i:3">
+      <a href="mailto:<%= data.email %>" class="pill pill-lime pill-lg" data-magnetic>Email me <span aria-hidden="true">↗</span></a>
+      <a href="https://wa.me/<%= data.whatsapp %>" target="_blank" rel="noopener noreferrer" class="pill pill-ghost pill-lg" data-magnetic>WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="contact-rows">
+      <a class="row reveal" style="--i:0" href="mailto:<%= data.email %>"><span class="micro">Email</span><strong><%= data.email %></strong><span aria-hidden="true">↗</span></a>
+      <a class="row reveal" style="--i:1" href="tel:<%= data.phone.replace(/\s/g, '') %>"><span class="micro">Phone</span><strong><%= data.phone %></strong><span aria-hidden="true">↗</span></a>
+      <a class="row reveal" style="--i:2" href="https://wa.me/<%= data.whatsapp %>" target="_blank" rel="noopener noreferrer"><span class="micro">WhatsApp</span><strong><%= data.phone %></strong><span aria-hidden="true">↗</span></a>
+      <% data.brands.forEach((b, i) => { %>
+        <a class="row reveal" style="--i:<%= i + 3 %>" href="<%= b.link %>" target="_blank" rel="noopener noreferrer"><span class="micro">Project page</span><strong><%= b.name %></strong><span aria-hidden="true">↗</span></a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer dark">
+  <div class="wrap footer-in">
+    <strong><%= data.name %></strong>
+    <span class="micro"><%= data.title %></span>
+    <p class="micro">© <%= new Date().getFullYear() %> <%= data.name %>. All rights reserved.</p>
+    <a href="#home" class="micro back">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
