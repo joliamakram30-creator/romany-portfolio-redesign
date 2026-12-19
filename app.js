@@ -13,7 +13,7 @@ app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.get('/', (req, res) => {
     const portfolioData = {
         name: "Romany Noshi",
-        title: "Social Media Specialist",
+        title: "Performance Marketer",
 
         bio: "Social Media Specialist focused on building and growing brand presence through content strategy, creative ideas, audience engagement, and performance analysis.",
 
