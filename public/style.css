@@ -456,3 +456,188 @@ section { position: relative; padding-block: clamp(72px, 11vw, 160px); }
   .marquee { overflow-x: auto; }
   .marquee-track { animation: none; }
 }
+
+/* =================================
+   SOCIAL MEDIA FLOATING ICONS
+================================= */
+
+.hero-social {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-social .float {
+  position: absolute;
+  width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 1;
+  animation: socialEntrance 1s ease forwards;
+}
+
+@keyframes socialEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Icon cards */
+
+.hero-social .app {
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  animation: socialFloat 5s ease-in-out infinite;
+}
+
+.hero-social .social-logo-img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-social .social-logo-meta {
+  width: 55px;
+}
+
+/* Brand colors */
+
+.hero-social .app-ig {
+  background: linear-gradient(
+    135deg,
+    #833ab4,
+    #c13584,
+    #e1306c,
+    #fd5949,
+    #f77737
+  );
+}
+
+.hero-social .app-fb {
+  background: linear-gradient(135deg, #1877F2, #0866FF);
+}
+
+.hero-social .app-meta {
+  background: linear-gradient(135deg, #0866FF, #54A3FF);
+}
+
+.hero-social .app-tt {
+  background: #080808;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* Floating animation */
+
+@keyframes socialFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* Labels */
+
+.hero-social .micro {
+  color: rgba(255,255,255,.8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Desktop positions */
+
+.hero-social .f-ig {
+  left: 7%;
+  top: 22%;
+}
+
+.hero-social .f-fb {
+  left: 12%;
+  bottom: 13%;
+}
+
+.hero-social .f-meta {
+  right: 22%;
+  top: 48%;
+}
+
+.hero-social .f-tt {
+  right: 7%;
+  bottom: 13%;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .hero-social .f-phone {
+    display: none;
+  }
+
+  .hero-social .float {
+    width: 70px;
+  }
+
+  .hero-social .app {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 17px;
+  }
+
+  .hero-social .social-logo-img {
+    width: 29px;
+    height: 29px;
+  }
+
+  .hero-social .social-logo-meta {
+    width: 36px;
+  }
+
+  .hero-social .micro {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .hero-social .f-ig {
+    left: 2%;
+    top: auto;
+    bottom: 55px;
+  }
+
+  .hero-social .f-fb {
+    left: 26%;
+    bottom: 55px;
+  }
+
+  .hero-social .f-meta {
+    right: 26%;
+    top: auto;
+    bottom: 55px;
+  }
+
+  .hero-social .f-tt {
+    right: 2%;
+    bottom: 55px;
+  }
+}
