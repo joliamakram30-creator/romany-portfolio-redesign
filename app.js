@@ -33,14 +33,6 @@ app.get('/', (req, res) => {
             { number: "Strategic", label: "Content Planning" }
         ],
 
-        brandWall: [
-            { name: "Oraimo", logo: "/images/photo_5809907814875468130_y.jpg" },
-            { name: "B.Laban", logo: "/images/photo_5809907814875468128_y.jpg" },
-            { name: "Maestro", logo: "/images/photo_5809907814875468132_y.jpg" },
-            { name: "Squatwolf", logo: "/images/photo_5809907814875468133_y.jpg" },
-            { name: "Mavin", logo: "/images/photo_5809907814875468129_x.jpg" }
-        ],
-
         brands: [
             {
                 name: "Golden",

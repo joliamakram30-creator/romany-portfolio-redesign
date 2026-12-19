@@ -20,13 +20,6 @@
 <%
   const pad = n => String(n).padStart(2, '0');
   const total = data.projects.length;
-  const heroThumbs = [
-    { src: data.projects[0].gallery[1], cap: data.projects[0].title, cls: 't1' },
-    { src: data.projects[2].gallery[1], cap: data.projects[2].title, cls: 't2' },
-    { src: data.projects[3].logo,       cap: 'City for Construction', cls: 't3' },
-    { src: data.projects[4].gallery[1], cap: data.projects[4].title, cls: 't4' },
-    { src: data.projects[1].logo,       cap: data.projects[1].title, cls: 't5' }
-  ];
 %>
 
 <a class="skip" href="#work">Skip to projects</a>
@@ -53,13 +46,46 @@
 <section class="hero dark" id="home" data-spy-section="home">
   <div class="hero-glow" aria-hidden="true"></div>
 
-  <div class="hero-thumbs">
-    <% heroThumbs.forEach((t, i) => { %>
-      <figure class="thumb <%= t.cls %>" data-depth="<%= [0.05,0.09,0.04,0.07,0.1][i] %>">
-        <div class="thumb-in"><img src="<%= t.src %>" alt="<%= t.cap %> campaign visual" <%- i === 0 ? '' : 'loading="lazy"' %>></div>
-        <figcaption class="micro"><%= t.cap %></figcaption>
-      </figure>
-    <% }); %>
+  <div class="hero-social" aria-hidden="true">
+
+    <div class="float f-phone" data-depth="0.05">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-stories"><i class="s-ig"></i><i class="s-fb"></i><i class="s-tt"></i><i class="s-v"></i></div>
+        <div class="phone-grid"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i><i class="g6"></i></div>
+        <div class="phone-bar">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.600 3 5.500 6.200 5.500c1.900 0 3.200 1 3.800 2.100h4c.6-1.100 1.900-2.100 3.800-2.100 3.200 0 5 3.100 3.700 6.300C19.500 16.400 12 21 12 21z" transform="translate(0 -1) scale(1)"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="float f-ig" data-depth="0.09">
+      <div class="app app-ig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>
+      </div>
+      <span class="micro">Instagram</span>
+    </div>
+
+    <div class="float f-fb" data-depth="0.06">
+      <div class="app app-fb">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.9.300-1.500 1.500-1.500h1.600V4.400c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H7.800v3h2.600V21h3.100z"/></svg>
+      </div>
+      <span class="micro">Facebook</span>
+    </div>
+
+    <div class="float f-tt" data-depth="0.1">
+      <div class="app app-tt">
+        <svg viewBox="0 0 24 24"><g transform="translate(-.8 .6)" fill="#25F4EE"><path d="M16.600 2h-3.200v12.600a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.100V8.800a5.900 5.900 0 1 0 5 5.800V8.500c1.100.9 2.500 1.400 4 1.400V6.700c-2.300 0-4-1.800-4-4.700z"/></g><g transform="translate(.8 -.6)" fill="#FE2C55"><path d="M16.600 2h-3.200v12.600a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.100V8.800a5.900 5.900 0 1 0 5 5.800V8.500c1.100.9 2.500 1.400 4 1.400V6.700c-2.300 0-4-1.800-4-4.700z"/></g><path fill="#fff" d="M16.600 2h-3.200v12.600a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.100V8.800a5.900 5.900 0 1 0 5 5.800V8.500c1.100.9 2.500 1.400 4 1.400V6.700c-2.300 0-4-1.800-4-4.700z"/></svg>
+      </div>
+      <span class="micro">TikTok</span>
+    </div>
+
+    <span class="chip c1" data-depth="0.12">Content</span>
+    <span class="chip c2" data-depth="0.08">Community</span>
+    <span class="chip c3" data-depth="0.11">Analytics</span>
+    <span class="chip c4" data-depth="0.07">Strategy</span>
   </div>
 
   <div class="wrap hero-copy">
@@ -127,18 +153,18 @@
     <div class="sec-head reveal">
       <span class="micro">02 / Brands</span>
       <span class="rule"></span>
-      <span class="micro">0<%= data.brandWall.length %> brands</span>
+      <span class="micro">0<%= data.brands.length %> brands</span>
     </div>
     <h2 class="h2 reveal" id="brandsTitle" style="--i:1">Brands I've worked <em>with.</em></h2>
   </div>
 
   <div class="marquee" aria-label="Brand logos">
     <div class="marquee-track">
-      <% for (let r = 0; r < 4; r++) { data.brandWall.forEach(b => { %>
-        <div class="logo-tile" <%- r > 0 ? 'aria-hidden="true"' : '' %>>
+      <% for (let r = 0; r < 4; r++) { data.brands.forEach(b => { %>
+        <a class="logo-tile" href="<%= b.link %>" target="_blank" rel="noopener noreferrer" <%- r > 0 ? 'aria-hidden="true" tabindex="-1"' : 'aria-label="Visit ' + b.name + ' social page"' %>>
           <img src="<%= b.logo %>" alt="<%= r > 0 ? '' : b.name %>" loading="lazy" width="160" height="160">
           <span class="micro"><%= b.name %></span>
-        </div>
+        </a>
       <% }); } %>
     </div>
   </div>

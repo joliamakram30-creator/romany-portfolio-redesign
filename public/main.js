@@ -44,7 +44,7 @@
 
   /* ---- Hero parallax (scroll + pointer) ---- */
   const hero = $('.hero');
-  const thumbs = $$('.thumb');
+  const thumbs = $$('.hero [data-depth]');
   let px = 0, py = 0, tx = 0, ty = 0, heroOn = true, ticking = false;
   const paint = () => {
     ticking = false;
