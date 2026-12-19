@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
         name: "Romany Noshi",
         title: "Performance Marketer",
 
-        bio: "Social Media Specialist focused on building and growing brand presence through content strategy, creative ideas, audience engagement, and performance analysis.",
+        bio: "Performance Marketer focused on building and growing brand presence through content strategy, creative ideas, audience engagement, and performance analysis.",
 
         email: "romanynosehy@gmail.com",
         phone: "+20 12 29052714",
